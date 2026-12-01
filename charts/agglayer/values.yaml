@@ -87,9 +87,6 @@ config:
   proxiedNetworks:
     #- 1 # Commented out to avoid having it prepended to the list
 
-  fullNodeRPCs:
-    # 1: "http://localhost:8123" # Commented out to avoid having it prepended to the list
-
   succinctCluster:
     # 1: "https://rpc.example/" # Commented out to avoid having it prepended to the list
 
@@ -103,26 +100,9 @@ config:
     maxReconnectionElapsedTime: "10s"
     rpcTimeout: "45s"
 
-  l2:
-    rpcTimeout: "45s"
-
   log:
     environment: development
     level: info
-
-  # Legacy send-tx (Kernel) settlement — independent of the pp settlement service.
-  outbound:
-    rpc:
-      settle:
-        gasMultiplierFactor: 130
-        maxRetries: 3
-        retryInterval: "60s"
-        confirmations: 1
-        settlementTimeout: "20m"
-        gasPrice:
-          multiplier: 1.5
-          floor: "1gwei"
-          ceiling: "100gwei"
 
   settlement:
     pessimisticProofTxConfig:

@@ -11,7 +11,6 @@
 {{- $keyring := "" }}
 {{- $keyName := "" }}
 {{- $keyVersion := "" }}
-{{- $fullNodeRPCs := "" }}
 {{- $proofSigners := "" }}
 
 {{- $opSecrets := (lookup "v1" "Secret" .Release.Namespace .Values.existingSecret) }}
@@ -62,10 +61,6 @@
 
 debug-mode = {{ .Values.config.debugMode }}
 
-[full-node-rpcs]
-{{- range $key, $value := .Values.config.fullNodeRPCs }}
-{{ $key }} = {{ $value | quote }}
-{{- end }}
 {{- if .Values.config.succinctCluster }}
 
 [succinct-cluster]
@@ -113,20 +108,6 @@ max-request-body-size = {{ .Values.config.rpc.maxRequestBodySize | int }}
 max-decoding-message-size = {{ .Values.config.grpc.maxDecodingMessageSize | int }}
 max-encoding-message-size = {{ .Values.config.grpc.maxEncodingMessageSize | int }}
 
-# Legacy send-tx path (Kernel `sendTx` / verify-batches). Independent of the
-# settlement service below; keep for networks that still settle via signed txs.
-[outbound.rpc.settle]
-max-retries = {{ .Values.config.outbound.rpc.settle.maxRetries | int }}
-retry-interval = {{ .Values.config.outbound.rpc.settle.retryInterval | quote }}
-confirmations = {{ .Values.config.outbound.rpc.settle.confirmations | int }}
-settlement-timeout = {{ .Values.config.outbound.rpc.settle.settlementTimeout | quote }}
-gas-multiplier-factor = {{ .Values.config.outbound.rpc.settle.gasMultiplierFactor | int }}
-
-[outbound.rpc.settle.gas-price]
-multiplier = {{ .Values.config.outbound.rpc.settle.gasPrice.multiplier | float64 }}
-floor = {{ .Values.config.outbound.rpc.settle.gasPrice.floor | quote }}
-ceiling = {{ .Values.config.outbound.rpc.settle.gasPrice.ceiling | quote }}
-
 [settlement.pessimistic-proof-tx-config]
 confirmations = {{ .Values.config.settlement.pessimisticProofTxConfig.confirmations | int }}
 settlement-policy = {{ .Values.config.settlement.pessimisticProofTxConfig.settlementPolicy | quote }}
@@ -159,16 +140,8 @@ rollup-manager-contract = {{ $l1RollupManagerContract | quote }}
 polygon-zkevm-global-exit-root-v2-contract = {{ $l1GlobalExitRootContract | quote }}
 rpc-timeout = {{ .Values.config.l1.rpcTimeout | quote }}
 
-[l2]
-rpc-timeout = {{ .Values.config.l2.rpcTimeout | quote }}
-
 [telemetry]
 prometheus-addr = "0.0.0.0:2223"
-
-[rate-limiting]
-send-tx = "unlimited"
-
-[rate-limiting.network]
 
 [epoch.block-clock]
 epoch-duration = {{ .Values.config.epoch.blockClock.epochDuration | int }}
