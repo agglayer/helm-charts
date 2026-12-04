@@ -27,20 +27,9 @@ Creates the deployment spec; Pretty standard deployment, uses the autoscaling pa
 
 ### ingress.yaml
 
-Creates the k8s ingress for the service. Contains two noteworthy annotations:
-
-- `networking.gke.io/managed-certificates`: provisions the Google-managed SSL certificate using the domain name specified in `values.yaml`
-- `ingressClassName: "gce"`: creates the GCP-managed load balancer
-
-⚠️The ingress will expose an IP address. This address must be added to DNS using your domain name. The SSL cert will not provision
-until this step is completed.
-
-⚠️ This is not using a static IP address. Provisioning a static IP address requires a manual step outside the control of this
-helm chart, and probably isn't needed anyway. The IP address created here will persist for the life of the ingress. I.e., as
-long as you don't delete this ingress, you'll retain the same IP address. If you do delete the ingress, you've removed the ability
-to receive traffic anyway, so you probably don't need the static IP address.
-
-TL;DR: It's fine. DNS is easy. Don't make this harder than it has to be.
+Optional nginx gRPC Ingresses (`grpc-<domain>`, `proxy-grpc-<domain>`), rendered only when `ingress.nginxEnabled` is true.
+The GCE Ingresses were removed in chart 9.0.0; external traffic is served by the Gateway API resources
+(`gateway.yaml`, `httproute.yaml`, `gateway-policies.yaml`) when `gatewayAPI.enabled` is true.
 
 ### service.yaml
 

@@ -6,11 +6,6 @@ metadata:
   labels:
     {{- include "agglayer.labels" . | nindent 4 }}
   annotations:
-    {{- if not .Values.gatewayAPI.enabled }}
-    cloud.google.com/backend-config: '{ "ports": {
-      "grpc": "readrpc-backendconfig"
-    }}'
-    {{- end }}
     cloud.google.com/neg: '{"ingress": true}'
 spec:
   ports:
@@ -66,84 +61,6 @@ spec:
   selector:
     {{- include "agglayer.selectorLabels" . | nindent 4 }}
 {{- end }}
----
-# deprecated
-apiVersion: v1
-kind: Service
-metadata:
-  name: {{ include "agglayer.fullname" . }}
-  namespace: {{ .Release.Namespace }}
-  labels:
-    {{- include "agglayer.labels" . | nindent 4 }}
-  annotations:
-    cloud.google.com/backend-config: '{ "ports": {
-      "readrpc-port": "readrpc-backendconfig",
-      "metrics-port": "metrics-backendconfig",
-      "admin-port": "admin-backendconfig"
-    }}'
-spec:
-  ports:
-    - name: readrpc-port
-      protocol: TCP
-      port: {{ .Values.ports.readrpc }}
-    - name: metrics-port
-      protocol: TCP
-      port: {{ .Values.ports.telemetry }}
-    - name: admin-port
-      protocol: TCP
-      port: {{ .Values.ports.admin }}
-  selector:
-    {{- include "agglayer.selectorLabels" . | nindent 4 }}
----
-# deprecated
-apiVersion: cloud.google.com/v1
-kind: BackendConfig
-metadata:
-  name: readrpc-backendconfig
-spec:
-  healthCheck:
-    checkIntervalSec: 30
-    timeoutSec: 5
-    healthyThreshold: 2
-    unhealthyThreshold: 5
-    type: HTTP
-    requestPath: /health
-    port: {{ .Values.ports.readrpc }}
-
----
-# deprecated
-apiVersion: cloud.google.com/v1
-kind: BackendConfig
-metadata:
-  name: metrics-backendconfig
-spec:
-  healthCheck:
-    checkIntervalSec: 30
-    timeoutSec: 5
-    healthyThreshold: 2
-    unhealthyThreshold: 5
-    type: HTTP
-    requestPath: /metrics
-    port: {{ .Values.ports.telemetry }}
----
-# deprecated
-apiVersion: cloud.google.com/v1
-kind: BackendConfig
-metadata:
-  name: admin-backendconfig
-spec:
-  iap:
-    enabled: true
-    oauthclientCredentials:
-      secretName: {{ include "agglayer.name" . }}-admin-oauth
-  healthCheck:
-    checkIntervalSec: 30
-    timeoutSec: 5
-    healthyThreshold: 2
-    unhealthyThreshold: 5
-    type: HTTP
-    requestPath: /health
-    port: {{ .Values.ports.readrpc }}
 {{- if .Values.createMigrationService }}
 ---
 # deprecated
@@ -155,9 +72,6 @@ metadata:
   labels:
     {{- include "agglayer.labels" . | nindent 4 }}
   annotations:
-    cloud.google.com/backend-config: '{ "ports": {
-      "grpc": "readrpc-backendconfig"
-    }}'
     cloud.google.com/neg: '{"ingress": true}'
 spec:
   ports:
