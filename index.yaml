@@ -346,6 +346,16 @@ entries:
   agglayer:
   - apiVersion: v2
     appVersion: 1.0.2-rc.1
+    created: "2026-12-07T12:49:29.556478367Z"
+    description: A Helm chart for Kubernetes
+    digest: 20a6c9b1d5797f8fd5119634c1a5e7adbacb1056ddca5141db3ba33f569c4f97
+    name: agglayer
+    type: application
+    urls:
+    - https://github.com/agglayer/helm-charts/releases/download/agglayer-9.0.0/agglayer-9.0.0.tgz
+    version: 9.0.0
+  - apiVersion: v2
+    appVersion: 1.0.2-rc.1
     created: "2026-12-01T12:31:52.244774801Z"
     description: A Helm chart for Kubernetes
     digest: 7da9a8cc32f7e0c3ec0435fa8a4c5666d88b42809db6a4eb53381a056df088a8
@@ -1426,4 +1436,4 @@ entries:
     urls:
     - https://github.com/agglayer/helm-charts/releases/download/zkevm-prover-1.0.0/zkevm-prover-1.0.0.tgz
     version: 1.0.0
-generated: "2026-12-01T12:31:52.24497683Z"
+generated: "2026-12-07T12:49:29.556645299Z"
